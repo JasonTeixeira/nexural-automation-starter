@@ -1,0 +1,7 @@
+{
+  "symbol": "{{ticker}}",
+  "side": "buy",
+  "price": {{close}},
+  "qty": 1,
+  "strategy": "sma-cross-{{interval}}"
+}

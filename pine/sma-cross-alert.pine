@@ -1,0 +1,27 @@
+//@version=5
+// nexural-automation-starter — minimal SMA-cross alert strategy.
+// Pair this with the JSON body in alert-message.json so the receiver gets
+// a clean structured payload it can validate and forward to Alpaca paper.
+strategy("Nexural SMA-Cross Starter", overlay = true, default_qty_type = strategy.fixed, default_qty_value = 1)
+
+fastLen = input.int(20, "Fast SMA")
+slowLen = input.int(50, "Slow SMA")
+
+fast = ta.sma(close, fastLen)
+slow = ta.sma(close, slowLen)
+
+longCondition  = ta.crossover(fast, slow)
+shortCondition = ta.crossunder(fast, slow)
+
+if longCondition
+    strategy.entry("long", strategy.long)
+if shortCondition
+    strategy.entry("short", strategy.short)
+
+plot(fast, color = color.new(color.aqua, 0), linewidth = 2, title = "Fast SMA")
+plot(slow, color = color.new(color.orange, 0), linewidth = 2, title = "Slow SMA")
+
+// Alerts — set message body in the TradingView alert dialog to the JSON in
+// pine/alert-message.json, and add header X-Webhook-Secret: <your secret>.
+alertcondition(longCondition,  title = "Long  cross",  message = "long  cross")
+alertcondition(shortCondition, title = "Short cross",  message = "short cross")

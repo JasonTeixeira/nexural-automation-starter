@@ -1,0 +1,18 @@
+# env
+.env
+.env.local
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# node
+node_modules/
+npm-debug.log*
+
+# editors / OS
+.DS_Store
+.idea/
+.vscode/
